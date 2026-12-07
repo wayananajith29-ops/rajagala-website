@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211710">
+<meta name="robots" content="noindex">
+<title>Page not found | Rediscover Rajagala</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+<style>
+body[data-studio-page="missing"]{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#211710;color:#f9f5ed;font:1rem/1.65 "DM Sans",system-ui,sans-serif}
+body[data-studio-page="missing"] main{width:min(680px,100% - 48px);padding:clamp(2rem,8vw,5rem);border:1px solid #a98450}
+body[data-studio-page="missing"] main>p:first-child{color:#d6b77b;font-size:.875rem;letter-spacing:.1em}
+body[data-studio-page="missing"] h1{font:400 clamp(3rem,9vw,7.5rem)/.98 "Instrument Serif",Georgia,serif;margin:.28em 0}
+body[data-studio-page="missing"] a{color:#211710;background:#d6b77b;padding:.65rem 1.2rem;display:inline-flex;align-items:center;min-height:44px;margin-top:1.5rem;font-weight:700}
+body[data-studio-page="missing"] a:focus-visible{outline:3px solid #f9f5ed;outline-offset:4px}
+</style>
+</head>
+<body data-studio-page="missing"><main>
+<p>Rediscover Rajagala</p>
+<h1>Page not found</h1>
+<p>Return to the destination homepage to continue exploring.</p>
+<a id="home" href="index.html">Go to home</a>
+</main>
+<link rel="stylesheet" href="css/studio-overrides.css">
+<script defer src="js/studio-runtime.js"></script>
+<script>
+// A custom 404 can be served from a missing nested URL.
+const parts=location.pathname.split("/").filter(Boolean);
+const project=location.hostname.endsWith(".github.io") && parts.length && !parts[0].includes(".");
+const folders=parts.length-Number(!location.pathname.endsWith("/"))-Number(project);
+if (parts.at(-1)!=="404.html") document.getElementById("home").href="../".repeat(Math.max(0,folders))+"index.html";
+</script>
+</body>
+</html>

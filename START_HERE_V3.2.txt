@@ -1,0 +1,21 @@
+REDISCOVER RAJAGALA V3.2 - FINAL EXHIBITION EDITION
+=================================================
+
+1. Extract ALL files into a single folder. Keep the folder structure.
+2. For a quick look, open index.html in Chrome or Edge. For full 3D/AR, use a static web server or HTTPS hosting. Do not open unknown EXE files from the old archive.
+3. Local preview: if Python is installed, open a terminal in the extracted folder and run:
+       python -m http.server 8000
+   Open http://localhost:8000/ in your browser. Stop the server with Ctrl+C.
+4. To publish, upload the contents of the extracted folder (not the ZIP) to your static host. Keep .nojekyll for GitHub Pages. The models are individually smaller than 25 MiB, but the total site is larger than 100 MB uncompressed. Upload using Git or a host that supports large folders; a single ZIP upload may hit a hosting limit. Cloudflare Pages supports static deployment; check its current limits. No server-side API key is needed for the included apps.
+5. On the main website open Virtual Experience, then the Interactive Heritage Experiences section. The AR Atlas includes eight GLBs; Brāhmī Time Machine includes the card generator, and Rajagala Play includes the three original mini games. Each has a return link. Open the AR Atlas through HTTPS on a compatible phone to test real camera AR. 3D desktop viewing and iOS/Android AR require compatible browser support and device hardware; live phone AR has not been verified here.
+6. The original main slogan, logo, photographs, fonts, five CSS files, animations, and Studio runtime are retained. The exhibition campaign is Gateway to the Past. Existing sections stay in their original order; new sections are appended, with targeted content changes.
+7. On the home page, the AI film is still marked in production. Choose your finished local MP4 in the film preview control, or copy it to assets/videos/rajagala-promo.mp4 and set SITE_CONFIG.media.localVideo in data/config.js to that relative path. Set captionsVtt and mediaCredits.video when available; alternatively set youtubeUrl. Label AI-generated historical scenes as artistic reconstruction. The local preview does not upload the file.
+8. To add actual physical exhibit photos, place them in assets/images/ and set SITE_CONFIG.exhibition.physicalStupaPhoto and physicalMapPhoto in data/config.js. No exhibit photos were supplied, so the site currently describes them without invented photos.
+9. Fill the team entries in SITE_CONFIG.exhibition.team using actual student names and roles. Confirm university cluster membership, partner agreements, official fees, group size and supplier quotations. All five proposed package budgets are illustrative, not live prices. Contact email, Google Forms and social links remain unset until actual details are supplied. The KPI dashboard remains explicitly demonstration data. The talking AI guide is a future proposal, not a working feature.
+10. Our Tourism Innovation is accessible from Home, Virtual Experience and Marketing Strategy. It explains the problems, seven solutions, product/concept, implementation, community and sustainability, cluster, and awards criteria.
+
+CHECKS PERFORMED
+- Original CSS (5/5), images, fonts, logo, Studio runtime and motion script compared byte-for-byte.
+- Main route templates: 12 pages in English and Sinhala, 24 rendered DOM smoke tests in Chromium using inlined local resources. Package dialog and budget, seven Ps, academic rubric, innovation award tables, new app links and video-file input passed. Four Sinhala pages checked at 390px viewport; no document-width overflow.
+- JavaScript syntax checked. Nine GLB files validated as glTF v2 with embedded resources; all eight AR Atlas filenames present. Real WebGL model rendering, hosted HTTPS, phone camera AR, downloads and actual external forms require testing on the exhibition devices because direct browser navigation and network requests were restricted in the verification environment.
+- Seven unrelated .exe files found in the supplied archive were excluded without executing them. These files are unnecessary for the static site; their safety was not verified. The original ZIP is untouched.

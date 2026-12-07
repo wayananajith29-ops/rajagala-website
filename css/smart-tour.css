@@ -1,0 +1,18 @@
+/* Additive V4 component styles. Original stylesheets are preserved unchanged. */
+.smart-v4 { min-width:0; }
+.smart-v4 .field-grid > * {min-width:0;}
+.smart-v4 input,.smart-v4 select,.smart-v4 textarea{max-width:100%;min-width:0;}
+#smart-route-map{height:360px;border:1px solid var(--line);border-radius:12px;overflow:hidden;isolation:isolate;}
+#smart-route-map[hidden]{display:none;}
+.smart-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px;border:1px solid var(--line);background:var(--sand);border-radius:12px;color:var(--ink);}
+.smart-totals strong{font-size:clamp(1.4rem,4vw,2.2rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.smart-print-brand{display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;}
+.smart-print-brand img{width:75px;height:75px;object-fit:contain;flex-shrink:0;}
+.smart-print-brand p{margin:.2rem 0;}.smart-print-brand h3{margin:0;}
+#smart-kpi-body input{min-width:80px;max-width:120px;}#smart-kpi-body input[data-k=owner]{min-width:120px;}
+#smart-admin-form .accordion .field-grid{padding:12px;}
+@media(max-width:520px){.smart-totals{grid-template-columns:1fr;}#smart-route-map{height:260px;}.smart-print-brand img{width:55px;height:55px;}}
+@media print{.smart-totals{background:white!important;color:black!important;}.smart-print-brand img{width:60px;height:60px;}#smart-quotation,#smart-cert-print{break-inside:auto;} .smart-v4 .table-scroll{overflow:visible;}}
+
+#smart-pick-map{height:320px;border:1px solid var(--line);border-radius:12px;overflow:hidden;isolation:isolate;}
+#smart-pick-map[hidden]{display:none;}

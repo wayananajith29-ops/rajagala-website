@@ -1,0 +1,61 @@
+@media (min-width:580px) {
+  :root { --wrap:min(100% - 64px,1280px); }
+  .grid-2,.grid-3,.grid-4,.field-grid,.footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .footer-grid { display:grid; }
+  .band-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .band-item { padding:1rem .55rem; }
+  .band-item+.band-item { border-left:1px solid #fff3; }
+}
+@media (min-width:850px) {
+  :root { --wrap:min(100% - 96px,1280px); }
+  .split { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .split.reverse > :first-child { order:2; }
+  .grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .grid-4,.footer-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .footer-grid { grid-template-columns:1.35fr 1fr 1fr 1.2fr; }
+  .map-layout { grid-template-columns:minmax(0,1.8fr) minmax(265px,1fr); }
+  .map-box { min-height:370px; }
+}
+@media (min-width:1070px) {
+  .nav-shell { min-height:77px; }
+  .nav-toggle { display:none; }
+  .primary-nav,.primary-nav.open { display:block; background:transparent; overflow:visible; position:static; padding:0; max-height:unset; margin-inline-start:auto; }
+  .primary-nav > ul { display:flex; align-items:center; gap:.35rem; }
+  .primary-nav > ul > li { position:relative; }
+  .primary-nav details ul { position:absolute; top:100%; left:0; min-width:205px; margin:0; border:1px solid #ffffff3d; padding:.35rem; background:var(--forest); border-radius:3px; box-shadow:0 8px 15px #0003; }
+  .primary-nav .nav-cta { margin-left:.35rem; }
+  html[lang=si] .primary-nav details ul { min-width:240px; }
+}
+@media (min-width:1250px) {
+  .primary-nav > ul { gap:1rem; }
+  .nav-shell { gap:1.3rem; }
+  .primary-nav a,.primary-nav summary { font-size:.94rem; }
+}
+@media (max-width:500px) {
+  .hero-foot .photo-credit { font-size:.68rem; }
+  .home-hero .hero-inner { padding-block:126px 119px; }
+  .home-hero { min-height:625px; }
+  .subhero h1 { overflow-wrap:anywhere; }
+}
+@media print {
+  @page { margin:15mm; }
+  body { background:#fff; color:#000; }
+  body.print-target > :not(#print-content) { display:none !important; }
+  body.print-target #print-content { display:block; }
+  body.print-target #print-content .actions,body.print-target #print-content .notice { display:none !important; }
+  #print-content .certificate { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  header,footer,button,.hero,.map-box { display:none !important; }
+}
+
+/* Keep the wordmark legible when an alternate heading font is selected. */
+html[lang=en] .brand span { font-family:"Instrument Serif",Georgia,serif; }
+
+@media (max-width:500px) {
+  .nav-shell { gap:.55rem; }
+  .site-header .brand { min-width:0; flex:0 1 auto; }
+  .site-header .brand img { flex:none; }
+  .site-header .brand span { min-width:0; overflow-wrap:anywhere; }
+  html[lang=en] .site-header .brand span { font-size:clamp(.93rem,4.4vw,1.27rem); }
+  html[lang=en] .home-hero h1 { max-width:100%; overflow-wrap:anywhere; font-size:clamp(2.6rem,14vw,3.55rem); }
+  .site-header .nav-tools { flex:none; }
+}

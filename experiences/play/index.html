@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#18251e">
+  <meta name="description" content="Three bite-sized, heritage-inspired games. Explore Rajagala through play.">
+  <title>Rajagala Play | Ancient mountain. New adventure.</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a href="../../virtual.html#exhibition-experiences" style="display:block;padding:10px 18px;background:#3d291e;color:#f9f5ed;font:600 14px system-ui;text-decoration:none;position:relative;z-index:20">&larr; Rediscover Rajagala / Back to main website <span style="display:block;font-size:12px;font-weight:400;margin-top:3px">Discover History. Embrace Nature. Find Peace. · Gateway to the Past</span></a>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="site-shell">
+  <header class="topbar">
+    <button class="brand" id="homeBrand" aria-label="Rajagala Play home"><img src="assets/icon.svg" alt="" width="43" height="43"><span>RAJAGALA<small>PLAY / HERITAGE ARCADE</small></span></button>
+    <div class="top-actions"><button class="icon-btn" id="soundToggle" aria-label="Mute sound" aria-pressed="true" title="Sound on/off"><span id="soundGlyph" aria-hidden="true">♪</span><span class="desktop-label">Sound</span></button><button class="icon-btn" id="fullToggle" aria-label="Enter fullscreen" title="Fullscreen"><span aria-hidden="true">⛶</span><span class="desktop-label">Fullscreen</span></button></div>
+  </header>
+  <main id="main">
+    <section id="homeView" class="view">
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="dot"></span> THE ANCIENT MOUNTAIN / SRI LANKA</div><h1>Ancient mountain.<br><em>New adventure.</em></h1><p>Run through the jungle, uncover hidden discoveries and test your precision. Three small games, one unforgettable journey.</p><div class="hero-tags"><span>01 &nbsp; TOUCH TO PLAY</span><span>02 &nbsp; NO DOWNLOAD</span><span>03 &nbsp; 60–90 SEC</span></div></div>
+        <div class="hero-art" aria-hidden="true"><img src="assets/hero.svg" alt=""></div>
+        <div class="hero-bottom"><span>RAJAGALA &nbsp; / &nbsp; HERITAGE EXPERIENCE</span><span>01 — 03</span></div>
+      </div>
+      <div class="profile"><div class="profile-avatar" aria-hidden="true">✦</div><div class="profile-copy"><span class="label">EXPLORER PROFILE</span><strong id="profileName">Guest Explorer</strong><small>Scores are saved on this device.</small></div><form id="profileForm"><label class="sr-only" for="nameInput">Explorer name</label><input id="nameInput" maxlength="24" placeholder="Enter your name" autocomplete="off"><button class="small-btn" type="submit">Save name</button></form><div class="profile-total"><span class="label">YOUR BEST TOTAL</span><strong id="totalScore">0</strong></div></div>
+      <section class="games-section" aria-labelledby="gamesHeading"><div class="section-head"><div><div class="eyebrow muted">THE ARCADE</div><h2 id="gamesHeading">Choose your challenge.</h2></div><span class="section-note">3 GAMES &nbsp; / &nbsp; SINGLE PLAYER</span></div>
+      <div class="game-grid">
+        <article class="game-card" data-card="run"><button class="card-visual" data-launch="run" aria-label="Play Rajagala Run"><img src="assets/run.svg" alt="Illustrated explorer running through forest"><span class="game-number">01 / 03</span><span class="play-orb" aria-hidden="true">▶</span></button><div class="card-info"><div class="card-kicker"><span>REFLEX / RUN &amp; JUMP</span><span>60 SEC</span></div><h3>Rajagala Run</h3><p>Jump over jungle obstacles and collect golden trail markers.</p><div class="card-bottom"><span>BEST <b id="best-run">0</b></span><button class="play-btn" data-launch="run">Play game <span aria-hidden="true">→</span></button></div></div></article>
+        <article class="game-card" data-card="dig"><button class="card-visual" data-launch="dig" aria-label="Play Ancient Discovery"><img src="assets/dig.svg" alt="Illustrated brush and stone discovery symbols"><span class="game-number">02 / 03</span><span class="play-orb" aria-hidden="true">▶</span></button><div class="card-info"><div class="card-kicker"><span>DISCOVERY / BRUSH &amp; FIND</span><span>75 SEC</span></div><h3>Ancient Discovery</h3><p>Brush away virtual earth to uncover four heritage-inspired symbols.</p><div class="card-bottom"><span>BEST <b id="best-dig">0</b></span><button class="play-btn" data-launch="dig">Play game <span aria-hidden="true">→</span></button></div></div></article>
+        <article class="game-card" data-card="stack"><button class="card-visual" data-launch="stack" aria-label="Play Stone Builder"><img src="assets/stack.svg" alt="Illustrated balanced tower of stone blocks"><span class="game-number">03 / 03</span><span class="play-orb" aria-hidden="true">▶</span></button><div class="card-info"><div class="card-kicker"><span>TIMING / TAP &amp; BUILD</span><span>90 SEC</span></div><h3>Stone Builder</h3><p>Time your taps to stack ten virtual stones without losing balance.</p><div class="card-bottom"><span>BEST <b id="best-stack">0</b></span><button class="play-btn" data-launch="stack">Play game <span aria-hidden="true">→</span></button></div></div></article>
+      </div></section>
+      <section class="leaderboard" aria-labelledby="scoresHeading"><div><div class="eyebrow muted">EXPLORER RECORDS</div><h2 id="scoresHeading">Local hall of fame</h2><p>Challenge a friend on this device. Scores are not shared online.</p></div><div id="scoreList" class="score-list" aria-live="polite"></div></section>
+      <div class="heritage-note"><span aria-hidden="true">◇</span><p><strong>Explore respectfully.</strong> These games are fictional illustrations inspired by Rajagala's heritage. Never dig, climb on ruins or remove objects at real archaeological sites.</p></div>
+    </section>
+    <section id="gameView" class="view" hidden>
+      <div class="game-heading"><button class="back-btn" id="backHome">← Arcade</button><div><div class="eyebrow muted" id="gameCategory">CHALLENGE</div><h1 id="gameTitle">Rajagala Run</h1></div><button class="icon-btn pause-btn" id="pauseBtn" aria-label="Pause game" disabled>Ⅱ <span>Pause</span></button></div>
+      <div class="hud"><div><span class="label">SCORE</span><strong id="hudScore">000</strong></div><div><span class="label" id="hudStatusLabel">TIME</span><strong id="hudStatus">60s</strong></div><div><span class="label" id="hudDetailLabel">PROGRESS</span><strong id="hudDetail">0 / 10</strong></div><div class="hud-best"><span class="label">YOUR BEST</span><strong id="hudBest">0</strong></div></div>
+      <div class="arena" id="arena"><canvas id="gameCanvas" width="900" height="500" aria-label="Game playing area" tabindex="0"></canvas><div class="game-overlay" id="gameOverlay"><div class="overlay-panel"><div class="eyebrow" id="overlayKicker">READY TO EXPLORE?</div><h2 id="overlayTitle">Rajagala Run</h2><p id="overlayText"></p><button class="primary-btn" id="overlayButton">Start game <span aria-hidden="true">→</span></button><button class="text-btn" id="overlayBack" hidden>Return to arcade</button></div></div><div id="toast" class="toast" role="status" hidden></div></div>
+      <div class="control-strip"><div><span class="label">HOW TO PLAY</span><p id="controlsText"></p></div><button class="primary-btn action-btn" id="actionBtn" disabled>JUMP</button><button class="secondary-btn" id="restartBtn">↻ Restart</button></div>
+      <div class="game-note" id="gameNote"></div>
+    </section>
+  </main>
+  <footer><span>RAJAGALA PLAY <b>✦</b> DISCOVER THROUGH PLAY</span><span>HERITAGE EXHIBITION / MADE FOR CURIOUS MINDS</span></footer>
+</div>
+<noscript>Please enable JavaScript to play the games.</noscript>
+</body>
+</html>

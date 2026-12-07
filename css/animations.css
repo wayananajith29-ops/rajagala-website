@@ -1,0 +1,106 @@
+/* Each entrance and reveal animates only after initialization. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --move: 10px;
+    --stagger-step: 66ms;
+    --hero-title-duration: 940ms;
+    --hero-copy-duration: 720ms;
+    --motion-enter: cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .hero-media[data-heritage-entrance="image"] { animation: heritage-hero-image 980ms var(--motion-enter); }
+  .home-hero .hero-media[data-heritage-entrance="image"] {
+    transform: scale(1.043) translateY(var(--hero-shift, 0px));
+  }
+  [data-heritage-entrance="line"]::before { transform-origin: left; animation: heritage-line 820ms var(--motion-enter); }
+  [data-heritage-entrance="heading"] { animation: heritage-heading var(--hero-title-duration) var(--motion-enter); }
+  [data-heritage-entrance="heading"]:lang(en) {
+    animation-name: heritage-title-mask;
+  }
+  [data-heritage-entrance="lead"] { animation: heritage-up var(--hero-copy-duration) 95ms var(--motion-enter) backwards; }
+  [data-heritage-entrance="action"] { animation: heritage-up 500ms 145ms var(--motion-enter) backwards; }
+  [data-heritage-entrance="action-next"] { animation: heritage-up 500ms 212ms var(--motion-enter) backwards; }
+  .hero [data-heritage-entrance]:focus-visible { animation: none; }
+
+  [data-heritage-view="title"].in { animation: heritage-heading 700ms var(--motion-enter); }
+  [data-heritage-view="title"].in:lang(en) { animation-name: heritage-title-mask; }
+  [data-heritage-view="up"].in { animation: heritage-up var(--reveal) var(--ease-out); }
+  [data-heritage-view="down"].in { animation: heritage-down var(--reveal) var(--ease-out); }
+  [data-heritage-view="left"].in { animation: heritage-left var(--reveal) var(--ease-out); }
+  [data-heritage-view="right"].in { animation: heritage-right var(--reveal) var(--ease-out); }
+  [data-heritage-view="scale"].in { animation: heritage-scale var(--reveal) var(--ease-out); }
+  [data-heritage-view="editorial"].in { animation: heritage-editorial var(--image-reveal) var(--ease-out); }
+  [data-heritage-view="image"].in { animation: heritage-image var(--image-reveal) var(--ease-out); }
+  [data-heritage-view="stagger"].in {
+    animation: heritage-up var(--reveal) calc(var(--reveal-order, 0) * var(--stagger-step)) var(--ease-out) backwards;
+  }
+  [data-heritage-view].in:is(:focus-visible, :focus-within) { animation: none; }
+
+  .primary-nav.open[data-heritage-component], .nav-dropdown[open] > ul[data-heritage-component] { animation: heritage-down var(--standard) var(--ease-out); }
+  dialog[open][data-heritage-component] { animation: heritage-scale var(--standard) var(--ease-out); }
+  .accordion[open] > div[data-heritage-component] { animation: heritage-up var(--standard) var(--ease-out); }
+  .stamp.earned { animation: heritage-scale var(--standard) var(--ease-out); }
+  #global-status.visible[data-heritage-component] { animation: heritage-up var(--standard) var(--ease-out); }
+
+  @keyframes heritage-hero-image { from { scale: 1.016; } to { scale: 1; } }
+  @keyframes heritage-heading {
+    from { opacity: .84; transform: translateY(var(--move)); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes heritage-title-mask {
+    from { opacity: .76; clip-path: inset(-.25em -.2em 54%); transform: translateY(.1em); }
+    to { opacity: 1; clip-path: inset(-.25em -.2em); transform: none; }
+  }
+  @keyframes heritage-line { from { transform: scaleX(.08); } to { transform: none; } }
+  @keyframes heritage-up { from { opacity: .76; transform: translateY(var(--move)); } to { opacity: 1; transform: none; } }
+  @keyframes heritage-down { from { opacity: .78; transform: translateY(calc(-.65 * var(--move))); } to { opacity: 1; transform: none; } }
+  @keyframes heritage-left { from { opacity: .8; transform: translateX(calc(-1 * var(--move))); } to { opacity: 1; transform: none; } }
+  @keyframes heritage-right { from { opacity: .8; transform: translateX(var(--move)); } to { opacity: 1; transform: none; } }
+  @keyframes heritage-scale { from { opacity: .86; transform: scale(.982); } to { opacity: 1; transform: none; } }
+  @keyframes heritage-editorial { from { opacity: .73; clip-path: inset(0 0 7%); } to { opacity: 1; clip-path: inset(0); } }
+  @keyframes heritage-image { from { opacity: .86; scale: 1.018; } to { opacity: 1; scale: 1; } }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn[data-heritage-component] { transition-property: background, color, border-color, box-shadow, translate; }
+    .btn[data-heritage-component]:hover:not(:disabled) { translate: 0 -1.5px; }
+    .btn[data-heritage-component]:active:not(:disabled) { translate: 0 0; }
+  }
+  @media (max-width: 1069px) {
+    @supports (transition-behavior: allow-discrete) {
+      .primary-nav[data-heritage-component] {
+        animation: none;
+        transition: display var(--standard) allow-discrete, opacity var(--standard) var(--ease-out), translate var(--standard) var(--ease-out);
+      }
+      .primary-nav[data-heritage-component] { opacity: 0; translate: 0 -.35rem; pointer-events: none; }
+      .primary-nav.open[data-heritage-component] { opacity: 1; translate: 0 0; pointer-events: auto; }
+      @starting-style {
+        .primary-nav.open[data-heritage-component] { opacity: 0; translate: 0 -.35rem; }
+      }
+    }
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    :root {
+      --move: 5px;
+      --stagger-step: 26ms;
+      --image-reveal: 510ms;
+      --hero-title-duration: 620ms;
+      --hero-copy-duration: 480ms;
+    }
+    [data-heritage-entrance="heading"]:lang(en), [data-heritage-view="title"].in:lang(en) {
+      animation-name: heritage-heading;
+    }
+    [data-heritage-entrance="action"] { animation-delay: 65ms; }
+    [data-heritage-entrance="action-next"] { animation-delay: 95ms; }
+    .hero-media[data-heritage-entrance="image"] { animation: none; }
+    .home-hero .hero-media[data-heritage-entrance="image"] { transform: none; }
+    [data-heritage-view="editorial"].in, [data-heritage-view="image"].in { animation: heritage-up var(--reveal) var(--ease-out); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

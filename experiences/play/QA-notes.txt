@@ -1,0 +1,13 @@
+RAJAGALA PLAY - QA NOTES
+
+Passed in headless Chromium using the actual source embedded in a test page:
+- Desktop homepage and responsive 390px mobile view without horizontal overflow.
+- Runner keyboard jump, pause/resume, collision/end and score calculation.
+- Discovery pointer brushing, all four symbols uncovered, win state.
+- Stone Builder completed ten layers through the visible action control.
+- Mobile tap controls, viewport rotation, profile name and high-score updates.
+- Score values written to a simulated localStorage interface.
+- No JavaScript runtime errors during these tests.
+- JavaScript syntax validation (app.js and sw.js).
+
+Not verified: live GitHub Pages hosting, service-worker installation/cached navigation, actual device/browser persistent storage, and physical phone hardware. The test environment blocked direct localhost/file navigation, so the runtime tests used an embedded page. Test the hosted URL and offline behavior on your exhibition device before the event.

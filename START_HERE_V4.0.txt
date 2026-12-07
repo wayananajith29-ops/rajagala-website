@@ -1,0 +1,12 @@
+REDISCOVER RAJAGALA V4.0 — SMART TOURISM & DYNAMIC PRICING EDITION
+
+1. Extract ZIP. Do not run directly from the archive.
+2. Open a terminal in the extracted folder and run: py -m http.server 8000 --bind 127.0.0.1
+3. Open http://localhost:8000/ in Chrome or Edge.
+4. Tour Packages -> compare five tours -> plan a package.
+5. For the signature Interactive Heritage Tour, enter 8 travellers, 100 km one way, round trip, KDH Van or automatic vehicle recommendation. Expected estimate: LKR 67,200 total, LKR 8,400/person (before other charges).
+6. Test Own Transport: expected LKR 31,200 total, LKR 3,900/person.
+7. Save a tour, print/save quotation as PDF or download text.
+8. Marketing Strategy -> new measurement plan and Smart Tourism Settings.
+9. Test existing AR, Brahmi, Play on the final HTTPS host and actual phone before exhibition.
+10. Configure verified supplier rates and contact channels. AI guide and missing promotional video are not operational.
